@@ -36,7 +36,8 @@ let package = Package(
                 .unsafeFlags([
                     "-Xfrontend", "-internalize-at-link",
                     "-Xfrontend", "-lto=llvm-full",
-                    "-Xfrontend", "-disable-reflection-metadata"
+                    "-Xfrontend", "-disable-reflection-metadata",
+                    "-Xfrontend", "-conditional-runtime-records"
                 ])
             ]
         ),
@@ -52,7 +53,7 @@ let package = Package(
                     "-Xfrontend", "-internalize-at-link",
                     "-Xfrontend", "-lto=llvm-full",
                     "-Xfrontend", "-disable-reflection-metadata",
-                    "-Xfrontend", "-experimental-hermetic-seal-at-link"
+                    "-Xfrontend", "-conditional-runtime-records"
                 ])
             ],
             linkerSettings: [
@@ -61,7 +62,10 @@ let package = Package(
                     "-Xlinker", "-no_exported_symbols",
                     
                     "-Xlinker", "-why_live",
-                    "-Xlinker", "foo_bar"
+		    // This one is the "OVERRIDE_ME_MAYBE" method:
+		    // "-Xlinker", "_$s18SimpleLibraryStrip12SUBCLASSABLEC17OVERRIDE_ME_MAYBEyyF"
+		    "-Xlinker", "l_$s18SimpleLibraryStrip12SUBCLASSABLECHn"
+                    // _$s18SimpleLibraryStrip12SUBCLASSABLEC17OVERRIDE_ME_MAYBEyyFTq
                 ])
             ]
         ),
